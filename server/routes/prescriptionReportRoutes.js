@@ -6,8 +6,11 @@ import {
   getReportsByuserId,
   deleteReport,
   updateStatus,
-  updateReport
+  updateReport,
+  downloadReport
 } from "../controllers/prescriptionReportController.js";
+
+import { verifyPayment } from "../middleware/verifyPayment.js";
 
 const router = express.Router();
 
@@ -30,7 +33,7 @@ router.put("/status/:id", updateStatus);
 router.put("/:id", updateReport);
 
 // Route to download a report file
-// router.get("/download/:reportId", downloadReport);
+ router.get("/download/:reportId", verifyPayment, downloadReport);
 
 
 export default router;

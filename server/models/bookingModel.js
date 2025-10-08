@@ -13,7 +13,8 @@ const bookingSchema = new mongoose.Schema({
         {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Test",
-            required: [true, "At least one test is required in the package"],
+            // required: [false, "At least one test is required in the package"],
+            required: false,
         },
     ],
 
