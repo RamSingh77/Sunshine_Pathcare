@@ -181,27 +181,27 @@ export const updateStatus = async (req, res, next) => {
     }
 };
 
-// Download a report
-// export const downloadReport = async (req, res, next) => {
-//     try {
-//         const { fileName } = req.params;
 
-//         const filePath = path.join("uploads", fileName);
+export const downloadReport = async (req, res, next) => {
+    try {
+        const { fileName } = req.params;
 
-//         if (!fs.existsSync(filePath)) {
-//             return next(new ErrorHandler("File not found", 404));
-//         }
+        const filePath = path.join("uploads", fileName);
 
-//         res.download(filePath, fileName, (err) => {
-//             if (err) {
-//                 next(new ErrorHandler("Error while downloading the file", 500));
-//                 console.log(err);
-//             }
-//         });
-//     } catch (error) {
-//         next(new ErrorHandler(error.message, 500));
-//         console.log(error);
-//     }
-// };
+        if (!fs.existsSync(filePath)) {
+            return next(new ErrorHandler("File not found", 404));
+        }
+
+        res.download(filePath, fileName, (err) => {
+            if (err) {
+                next(new ErrorHandler("Error while downloading the file", 500));
+                console.log(err);
+            }
+        });
+    } catch (error) {
+        next(new ErrorHandler(error.message, 500));
+        console.log(error);
+    }
+};
 
 

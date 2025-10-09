@@ -1,5 +1,5 @@
 import Admin from '../models/adminModel.js';
-import bcrypt from 'bcryptjs';
+import bcrypt from "bcrypt";
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import nodemailer from 'nodemailer';
